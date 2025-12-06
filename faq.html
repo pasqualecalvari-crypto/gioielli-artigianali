@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ - Domande Frequenti | Gioielli Artigianali</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+.faq-page{padding:60px 0;background-color:var(--bg-light)}
+.faq-container{max-width:900px;margin:0 auto}
+.faq-section{margin-bottom:50px}
+.faq-section h2{font-size:2rem;color:var(--primary-color);margin-bottom:30px;border-bottom:3px solid var(--primary-color);padding-bottom:10px}
+.faq-item{background:white;border-radius:8px;margin-bottom:15px;box-shadow:0 2px 5px rgba(0,0,0,0.1);overflow:hidden}
+.faq-question{padding:20px 25px;cursor:pointer;font-weight:600;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center;transition:background 0.3s}
+.faq-question:hover{background-color:var(--bg-light)}
+.faq-question i{transition:transform 0.3s;color:var(--primary-color)}
+.faq-answer{padding:0 25px;max-height:0;overflow:hidden;transition:all 0.3s;color:var(--text-light);line-height:1.8}
+.faq-item.active .faq-answer{padding:0 25px 20px 25px;max-height:500px}
+.faq-item.active .faq-question i{transform:rotate(180deg)}
+.search-box{margin-bottom:40px;background:white;padding:30px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.search-box input{width:100%;padding:15px;font-size:1rem;border:2px solid var(--border-color);border-radius:4px}
+</style>
+</head>
+<body>
+<header class="header">
+<div class="header-main">
+<div class="container">
+<a href="../index.html" class="logo">Gioielli Artigianali</a>
+<div class="header-icons">
+<a href="cart.html" class="header-icon"><i class="fas fa-shopping-cart"></i></a>
+</div>
+</div>
+</div>
+<nav class="nav">
+<div class="container">
+<ul class="nav-menu">
+<li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+<li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+<li class="nav-item"><a href="contact.html" class="nav-link">Contatti</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<div class="breadcrumb">
+<div class="container">
+<ul class="breadcrumb-list">
+<li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+<li class="breadcrumb-item">FAQ</li>
+</ul>
+</div>
+</div>
+
+<div class="faq-page">
+<div class="container">
+<div class="faq-container">
+<h1 class="section-title">❓ Domande Frequenti (FAQ)</h1>
+<p style="text-align:center;max-width:700px;margin:0 auto 40px;color:var(--text-light);font-size:1.1rem">
+Trova risposte rapide alle domande più comuni. Se non trovi quello che cerchi, <a href="contact.html">contattaci</a>!
+</p>
+
+<div class="search-box">
+<input type="text" id="faqSearch" placeholder="🔍 Cerca nelle domande frequenti..." onkeyup="searchFAQ()">
+</div>
+
+<div class="faq-section">
+<h2>💳 Ordini e Pagamenti</h2>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Quali metodi di pagamento accettate?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Accettiamo:
+<ul>
+<li><strong>Carta di credito/debito:</strong> Visa, Mastercard, American Express</li>
+<li><strong>PayPal:</strong> Pagamento immediato e sicuro</li>
+<li><strong>Bonifico bancario:</strong> Solo per Italia (ordine evaso dopo accredito)</li>
+<li><strong>Contrassegno:</strong> Pagamento alla consegna (solo Italia, supplemento €5)</li>
+</ul>
+Tutti i pagamenti sono protetti da crittografia SSL 256-bit.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Posso modificare o cancellare un ordine?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì, entro 2 ore dall'ordine. Contattaci immediatamente a <strong>ordini@gioielliartigianali.it</strong> o telefona al +39 123 456 7890. Dopo questo tempo l'ordine entra in lavorazione e non può più essere modificato.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Riceverò una conferma dell'ordine?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì! Riceverai immediatamente 2 email:
+<ol>
+<li><strong>Conferma ordine</strong> con riepilogo e numero ordine</li>
+<li><strong>Conferma pagamento</strong> (se pagamento immediato)</li>
+</ol>
+Quando l'ordine viene spedito, riceverai un'ulteriore email con il numero di tracking.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Emettete fattura?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì, la fattura viene inviata via email entro 24-48 ore dalla spedizione. Se hai bisogno di fattura con P.IVA, inserisci i dati completi durante il checkout nella sezione "Dati azienda".</p>
+</div>
+</div>
+</div>
+
+<div class="faq-section">
+<h2>🚚 Spedizioni e Consegne</h2>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Quali sono i tempi di consegna?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>I tempi di consegna dalla data di spedizione sono:
+<ul>
+<li><strong>Italia:</strong> 2-3 giorni lavorativi</li>
+<li><strong>Europa:</strong> 5-7 giorni lavorativi</li>
+<li><strong>Resto del mondo:</strong> 10-15 giorni lavorativi</li>
+</ul>
+L'ordine viene elaborato in 1-2 giorni lavorativi. I tempi non includono weekend e festivi.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Quanto costa la spedizione?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p><strong>Italia:</strong> GRATUITA per ordini oltre €50, altrimenti €4.90<br>
+<strong>Europa:</strong> €9.90 (gratuita oltre €100)<br>
+<strong>Resto del mondo:</strong> €19.90 (gratuita oltre €150)</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Posso tracciare il mio ordine?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì! Riceverai via email un numero di tracking quando l'ordine viene spedito. Potrai seguire la spedizione in tempo reale sul sito del corriere. Puoi anche tracciare l'ordine nella tua <a href="account.html">Area Cliente</a>.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Spedite all'estero?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì, spediamo in tutto il mondo! Per Europa e Mondo utiliz ziamo corrieri espressi con tracking. Nota: per spedizioni extra-UE potrebbero applicarsi dazi doganali a carico del destinatario.</p>
+</div>
+</div>
+</div>
+
+<div class="faq-section">
+<h2>↩️ Resi e Cambi</h2>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Posso restituire un prodotto?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì! Hai 14 giorni dalla ricezione per restituire i prodotti. Il prodotto deve essere:
+<ul>
+<li>✅ Integro e non utilizzato</li>
+<li>✅ Con confezione originale</li>
+<li>✅ Con tutti gli accessori</li>
+</ul>
+<strong>ECCEZIONI:</strong> Gioielli personalizzati/incisi e orecchini aperti NON sono rimborsabili per motivi igienici.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Come faccio il reso?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Procedura semplice:
+<ol>
+<li>Invia email a <strong>resi@gioielliartigianali.it</strong> con numero ordine</li>
+<li>Riceverai istruzioni e indirizzo per la restituzione</li>
+<li>Spedisci il pacco (spese a tuo carico)</li>
+<li>Ricevi rimborso entro 5 giorni dalla ricezione del reso</li>
+</ol></p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Quando riceverò il rimborso?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Il rimborso viene elaborato entro 5 giorni lavorativi dalla ricezione del reso. L'importo verrà accreditato con lo stesso metodo di pagamento utilizzato per l'acquisto. I tempi di accredito dipendono dalla banca (1-7 giorni).</p>
+</div>
+</div>
+</div>
+
+<div class="faq-section">
+<h2>💎 Prodotti e Garanzie</h2>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>I gioielli sono garantiti?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì! Tutti i gioielli hanno <strong>garanzia legale di 2 anni</strong> contro difetti di conformità e fabbricazione. La garanzia copre vizi dei materiali e difetti di fabbricazione, ma non l'usura normale o danni da uso improprio.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>I materiali sono certificati?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì! Utilizziamo solo:
+<ul>
+<li><strong>Argento 925</strong> certificato con marchio</li>
+<li><strong>Oro 18kt</strong> certificato</li>
+<li><strong>Pietre naturali</strong> con certificato di autenticità (per pietre preziose)</li>
+</ul>
+Ogni gioiello include certificazione dei materiali.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Posso personalizzare un gioiello?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Sì! Offriamo servizi di personalizzazione:
+<ul>
+<li>Incisioni su anelli e bracciali</li>
+<li>Modifica misure</li>
+<li>Scelta pietre</li>
+<li>Creazioni su misura</li>
+</ul>
+Contattaci per info: <strong>personalizzazioni@gioielliartigianali.it</strong></p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Come pulire i gioielli?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p><strong>Argento:</strong> Panno morbido o prodotto specifico per argento<br>
+<strong>Oro:</strong> Acqua tiepida + sapone neutro + panno morbido<br>
+<strong>Pietre:</strong> Panno umido delicato<br>
+<br>
+❌ Evita: detergenti aggressivi, cloro, profumi direttamente sul gioiello</p>
+</div>
+</div>
+</div>
+
+<div class="faq-section">
+<h2>🔒 Sicurezza e Privacy</h2>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>È sicuro acquistare sul vostro sito?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Assolutamente sì! Il nostro sito è protetto da:
+<ul>
+<li>✅ Certificato SSL 256-bit (connessione crittografata)</li>
+<li>✅ Gateway di pagamento certificati PCI-DSS</li>
+<li>✅ Non memorizziamo dati carte di credito</li>
+<li>✅ Conformità GDPR completa</li>
+</ul></p>
+</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFAQ(this)">
+<span>Cosa fate dei miei dati personali?</span>
+<i class="fas fa-chevron-down"></i>
+</div>
+<div class="faq-answer">
+<p>Rispettiamo la tua privacy! Utilizziamo i dati solo per elaborare ordini e comunicazioni. Non vendiamo mai dati a terzi. Consulta la <a href="privacy.html">Privacy Policy completa</a> per dettagli.</p>
+</div>
+</div>
+</div>
+
+<div style="background:#E8F4F8;padding:30px;border-radius:10px;margin-top:50px;text-align:center">
+<h3 style="color:var(--primary-color);margin-bottom:15px">Non hai trovato la risposta?</h3>
+<p style="color:var(--text-light);margin-bottom:20px">Il nostro team è qui per aiutarti!</p>
+<a href="contact.html" class="btn btn-primary">Contattaci</a>
+<p style="margin-top:20px;color:var(--text-light)">
+📧 info@gioielliartigianali.it<br>
+📞 +39 123 456 7890<br>
+🕐 Lun-Ven 9:00-18:00
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-bottom">
+<p style="text-align:center">&copy; 2025 Gioielli Artigianali</p>
+</div>
+</div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+function toggleFAQ(element){
+element.parentElement.classList.toggle('active')
+}
+function searchFAQ(){
+const input=document.getElementById('faqSearch').value.toLowerCase()
+const items=document.querySelectorAll('.faq-item')
+items.forEach(item=>{
+const question=item.querySelector('.faq-question span').textContent.toLowerCase()
+const answer=item.querySelector('.faq-answer').textContent.toLowerCase()
+item.style.display=(question.includes(input)||answer.includes(input))?'block':'none'
+})
+}
+</script>
+</body>
+</html>

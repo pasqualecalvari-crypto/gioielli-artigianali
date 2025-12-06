@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gioielli artigianali italiani - Collane, bracciali, orecchini e anelli fatti a mano">
+    <title>Gioielli Artigianali | E-commerce Italiano</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <span>📞 +39 123 456 7890</span>
+            </div>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <select id="language">
+                    <option value="it">🇮🇹 Italiano</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="ro">🇷🇴 Română</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-main">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    Gioielli Artigianali
+                </a>
+                
+                <div class="search-bar">
+                    <form action="pages/shop.html" method="get">
+                        <input type="text" name="q" placeholder="Cerca gioielli..." aria-label="Cerca prodotti">
+                        <button type="submit" aria-label="Cerca">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="header-icons">
+                    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <a href="pages/account.html" class="header-icon" title="Account">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <a href="pages/wishlist.html" class="header-icon" title="Wishlist">
+                        <i class="fas fa-heart"></i>
+                        <span class="cart-count">3</span>
+                    </a>
+                    <a href="pages/cart.html" class="header-icon" title="Carrello">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">2</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/shop.html" class="nav-link">
+                            Shop <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown">
+                            <li><a href="pages/shop.html" class="dropdown-link">Tutti i Prodotti</a></li>
+                            <li><a href="pages/shop.html?cat=collane" class="dropdown-link">Collane</a></li>
+                            <li><a href="pages/shop.html?cat=bracciali" class="dropdown-link">Bracciali</a></li>
+                            <li><a href="pages/shop.html?cat=orecchini" class="dropdown-link">Orecchini</a></li>
+                            <li><a href="pages/shop.html?cat=anelli" class="dropdown-link">Anelli</a></li>
+                            <li><a href="pages/shop.html?filter=new" class="dropdown-link">Novità</a></li>
+                            <li><a href="pages/shop.html?filter=sale" class="dropdown-link">Offerte</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/about.html" class="nav-link">Chi Siamo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pages/contact.html" class="nav-link">Contatti</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SLIDER -->
+    <section class="hero-slider">
+        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI1MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojOEI0Nzg5O3N0b3Atb3BhY2l0eToxIiAvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I0Q0QUYzNztzdG9wLW9wYWNpdHk6MSIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9InVybCgjZ3JhZCkiLz48L3N2Zz4=');">
+            <div class="slide-content">
+                <h1 class="slide-title">Gioielli Artigianali Italiani</h1>
+                <p class="slide-subtitle">Creazioni uniche, fatte a mano con passione</p>
+                <a href="pages/shop.html" class="btn btn-primary">Scopri la Collezione</a>
+            </div>
+        </div>
+        
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI1MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkMiIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I0E1NjlBMDtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNDOEI1Qjg7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNTAwIiBmaWxsPSJ1cmwoI2dyYWQyKSIvPjwvc3ZnPg==');">
+            <div class="slide-content">
+                <h1 class="slide-title">Nuova Collezione Primavera</h1>
+                <p class="slide-subtitle">Design eleganti ispirati alla natura</p>
+                <a href="pages/shop.html?filter=new" class="btn btn-secondary">Vedi Novità</a>
+            </div>
+        </div>
+        
+        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI1MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkMyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzZkMzU2ZDtzdG9wLW9wYWNpdHk6MSIgLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkMxMDc7c3RvcC1vcGFjaXR5OjEiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNTAwIiBmaWxsPSJ1cmwoI2dyYWQzKSIvPjwvc3ZnPg==');">
+            <div class="slide-content">
+                <h1 class="slide-title">Spedizione Gratuita</h1>
+                <p class="slide-subtitle">Per ordini superiori a €50 in tutta Italia</p>
+                <a href="pages/shop.html" class="btn btn-primary">Acquista Ora</a>
+            </div>
+        </div>
+        
+        <div class="slider-controls">
+            <span class="slider-dot active" data-slide="0"></span>
+            <span class="slider-dot" data-slide="1"></span>
+            <span class="slider-dot" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Scopri per Categoria</h2>
+            <div class="categories-grid">
+                <a href="pages/shop.html?cat=collane" class="category-card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzhCNDc4OSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+SjjwvdGV4dD48L3N2Zz4=" alt="Collane" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Collane</h3>
+                        <p class="category-count">45 prodotti</p>
+                    </div>
+                </a>
+                
+                <a href="pages/shop.html?cat=bracciali" class="category-card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0E1NjlBMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+SjTwvdGV4dD48L3N2Zz4=" alt="Bracciali" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Bracciali</h3>
+                        <p class="category-count">32 prodotti</p>
+                    </div>
+                </a>
+                
+                <a href="pages/shop.html?cat=orecchini" class="category-card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0I4N0ZCNSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+SjzwvdGV4dD48L3N2Zz4=" alt="Orecchini" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Orecchini</h3>
+                        <p class="category-count">56 prodotti</p>
+                    </div>
+                </a>
+                
+                <a href="pages/shop.html?cat=anelli" class="category-card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI0Q0QUYzNyIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+8J+SjTwvdGV4dD48L3N2Zz4=" alt="Anelli" class="category-image">
+                    <div class="category-overlay">
+                        <h3 class="category-name">Anelli</h3>
+                        <p class="category-count">38 prodotti</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section products-section">
+        <div class="container">
+            <h2 class="section-title">Prodotti in Evidenza</h2>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products will be loaded via JavaScript -->
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y5RjlGOSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSIjOEI0Nzg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn5KOPC90ZXh0Pjwvc3ZnPg==" alt="Collana Argento Rosa" class="product-image">
+                        <span class="product-badge">-11%</span>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Collane</div>
+                        <h3 class="product-name">Collana Argento Rosa Selvatica</h3>
+                        <div class="product-price">
+                            <span class="price-current">€79.90</span>
+                            <span class="price-old">€89.90</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" data-product="COLL001">
+                                <i class="fas fa-cart-plus"></i> Aggiungi al Carrello
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y5RjlGOSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSIjRDRBRjM3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn5KNPC90ZXh0Pjwvc3ZnPg==" alt="Bracciale Oro Treccia" class="product-image">
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Bracciali</div>
+                        <h3 class="product-name">Bracciale Oro Giallo 18kt Treccia Veneziana</h3>
+                        <div class="product-price">
+                            <span class="price-current">€345.00</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" data-product="BRAC002">
+                                <i class="fas fa-cart-plus"></i> Aggiungi al Carrello
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y5RjlGOSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSIjQTU2OUEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn5KPPC90ZXh0Pjwvc3ZnPg==" alt="Orecchini Perle" class="product-image">
+                        <span class="product-badge">-8%</span>
+                        <button class="wishlist-btn active"><i class="fas fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Orecchini</div>
+                        <h3 class="product-name">Orecchini Pendenti Argento Perle d'Acqua</h3>
+                        <div class="product-price">
+                            <span class="price-current">€59.90</span>
+                            <span class="price-old">€65.00</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" data-product="OREC003">
+                                <i class="fas fa-cart-plus"></i> Aggiungi al Carrello
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y5RjlGOSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjgwIiBmaWxsPSIjQjg3RkI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj7wn5KNPC90ZXh0Pjwvc3ZnPg==" alt="Anello Solitario" class="product-image">
+                        <span class="product-badge new">Nuovo</span>
+                        <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Anelli</div>
+                        <h3 class="product-name">Anello Solitario Argento Promessa Eterna</h3>
+                        <div class="product-price">
+                            <span class="price-current">€119.00</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="add-to-cart-btn" data-product="ANEL004">
+                                <i class="fas fa-cart-plus"></i> Aggiungi al Carrello
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="pages/shop.html" class="btn btn-outline">Vedi Tutti i Prodotti</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" style="background-color: white;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h2 class="section-title">La Nostra Storia</h2>
+                <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 30px;">
+                    Da oltre 20 anni creiamo gioielli artigianali che uniscono tradizione e innovazione. 
+                    Ogni pezzo è realizzato a mano nel nostro laboratorio italiano, utilizzando solo materiali 
+                    pregiati e tecniche tramandate da generazioni di maestri orafi.
+                </p>
+                <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8; margin-bottom: 40px;">
+                    La nostra missione è offrire gioielli unici che raccontano una storia, celebrano momenti 
+                    speciali e accompagnano le persone per tutta la vita.
+                </p>
+                <a href="pages/about.html" class="btn btn-primary">Scopri di Più Su di Noi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- USP SECTION -->
+    <section class="usp-section">
+        <div class="container">
+            <div class="usp-grid">
+                <div class="usp-item">
+                    <div class="usp-icon">🔨</div>
+                    <h3 class="usp-title">Artigianato Italiano</h3>
+                    <p class="usp-text">100% Made in Italy, lavorazione artigianale</p>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-icon">🚚</div>
+                    <h3 class="usp-title">Spedizione Gratuita</h3>
+                    <p class="usp-text">Ordini oltre €50 in Italia, 5-7 giorni in Europa</p>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-icon">🛡️</div>
+                    <h3 class="usp-title">Garanzia 2 Anni</h3>
+                    <p class="usp-text">Su tutti i gioielli, materiali certificati</p>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-icon">📦</div>
+                    <h3 class="usp-title">Resi Facili</h3>
+                    <p class="usp-text">14 giorni per cambiare idea, rimborso completo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-column">
+                    <h3>Informazioni</h3>
+                    <div class="footer-links">
+                        <a href="pages/about.html">Chi Siamo</a>
+                        <a href="pages/contact.html">Contatti</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Lavora con Noi</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Assistenza</h3>
+                    <div class="footer-links">
+                        <a href="pages/faq.html">FAQ</a>
+                        <a href="pages/shipping.html">Spedizioni</a>
+                        <a href="pages/returns.html">Resi e Rimborsi</a>
+                        <a href="#">Garanzia</a>
+                        <a href="#">Traccia Ordine</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legale</h3>
+                    <div class="footer-links">
+                        <a href="pages/privacy.html">Privacy Policy</a>
+                        <a href="pages/cookies.html">Cookie Policy</a>
+                        <a href="pages/terms.html">Termini e Condizioni</a>
+                        <a href="#">Diritto di Recesso</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p style="color: #CCCCCC; margin-bottom: 15px;">Iscriviti per ricevere offerte esclusive</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="La tua email" required>
+                        <button type="submit">Iscriviti</button>
+                    </form>
+                    <h3 style="margin-top: 30px;">Seguici</h3>
+                    <div class="social-icons" style="font-size: 1.5rem; gap: 20px; margin-top: 15px;">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="footer-bottom-content">
+                        <p>&copy; 2025 Gioielli Artigianali. Tutti i diritti riservati.</p>
+                        <div class="payment-methods">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                        </div>
+                        <p>🔒 Pagamenti Sicuri SSL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/cookie-banner.js"></script>
+    <script src="js/schema-org.js"></script>
+</body>
+</html>

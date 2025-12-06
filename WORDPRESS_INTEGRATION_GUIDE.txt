@@ -1,0 +1,1026 @@
+═══════════════════════════════════════════════════════════════════════
+    🔧 GUIDA INTEGRAZIONE WORDPRESS - GIOIELLI ARTIGIANALI
+═══════════════════════════════════════════════════════════════════════
+
+OBIETTIVO: Integrare il design HTML/CSS/JS con WordPress + WooCommerce
+TEMPO STIMATO: 4-6 ore (prima volta), 2-3 ore (se esperti)
+DIFFICOLTÀ: Media (con questa guida diventa facile!)
+
+═══════════════════════════════════════════════════════════════════════
+
+📋 INDICE
+═══════════════════════════════════════════════════════════════════════
+
+1. PRE-REQUISITI E SETUP
+2. METODO 1: Tema WordPress Custom (Consigliato per Professionisti)
+3. METODO 2: Elementor + WooCommerce (Consigliato per Principianti)
+4. METODO 3: Tema Premium Personalizzato (Bilanciato)
+5. CONFIGURAZIONE WOOCOMMERCE
+6. INTEGRAZIONE PAGAMENTI
+7. CONFIGURAZIONE EMAIL
+8. MULTILINGUA (WPML)
+9. SEO E PERFORMANCE
+10. SICUREZZA
+11. TESTING E LANCIO
+12. TROUBLESHOOTING
+
+═══════════════════════════════════════════════════════════════════════
+
+1. PRE-REQUISITI E SETUP
+═══════════════════════════════════════════════════════════════════════
+
+✅ PRIMA DI INIZIARE, ASSICURATI DI AVERE:
+
+□ Hosting WordPress installato e funzionante
+□ WordPress ultima versione installata
+□ Accesso FTP o File Manager
+□ Accesso PhpMyAdmin (database)
+□ Email funzionante per test
+□ Backup completo del sito
+□ 4-6 ore di tempo disponibile
+
+✅ FILE NECESSARI DA QUESTO PROGETTO:
+
+□ css/style.css (tutto il CSS)
+□ js/main.js (tutte le funzionalità)
+□ js/cookie-banner.js (banner GDPR)
+□ js/schema-org.js (SEO)
+□ Tutte le pagine HTML come riferimento
+□ .htaccess (sicurezza)
+□ Email templates
+
+═══════════════════════════════════════════════════════════════════════
+
+2. METODO 1: TEMA WORDPRESS CUSTOM (Consigliato Professionisti)
+═══════════════════════════════════════════════════════════════════════
+
+VANTAGGI: Massimo controllo, performance ottimali, 100% personalizzato
+SVANTAGGI: Richiede conoscenze PHP/WordPress
+TEMPO: 4-6 ore
+
+PASSO 1 - CREA STRUTTURA TEMA
+───────────────────────────────────────────────────────────────────────
+
+1. Via FTP, crea cartella: /wp-content/themes/gioielli-artigianali/
+
+2. Crea questi file nella cartella tema:
+
+   /gioielli-artigianali/
+   ├── style.css (dai nostri file)
+   ├── functions.php (nuovo - vedi sotto)
+   ├── header.php (nuovo)
+   ├── footer.php (nuovo)
+   ├── index.php (nuovo)
+   ├── front-page.php (per homepage)
+   ├── page.php (per pagine generiche)
+   ├── single-product.php (per prodotti WooCommerce)
+   ├── woocommerce.php (per shop WooCommerce)
+   ├── 404.php (usa nostra 404.html)
+   ├── /js/ (copia tutti i nostri JS)
+   └── /css/ (copia tutti i nostri CSS)
+
+PASSO 2 - CREA style.css DEL TEMA
+───────────────────────────────────────────────────────────────────────
+
+Crea: /wp-content/themes/gioielli-artigianali/style.css
+
+/*
+Theme Name: Gioielli Artigianali
+Theme URI: https://www.gioielliartigianali.it
+Description: Tema e-commerce personalizzato per gioielli artigianali
+Author: Il Tuo Nome
+Author URI: https://www.tuosito.it
+Version: 1.0.0
+Text Domain: gioielli-artigianali
+Tags: e-commerce, woocommerce, jewelry, responsive
+*/
+
+/* IMPORTA IL NOSTRO CSS COMPLETO */
+@import url('assets/css/style.css');
+
+/* Aggiungi qui eventuali override specifici per WordPress */
+
+
+PASSO 3 - CREA functions.php
+───────────────────────────────────────────────────────────────────────
+
+Crea: /wp-content/themes/gioielli-artigianali/functions.php
+
+<?php
+/**
+ * Functions and definitions - Gioielli Artigianali Theme
+ */
+
+// Sicurezza: blocca accesso diretto
+if (!defined('ABSPATH')) exit;
+
+// SUPPORTO TEMA
+function gioielli_setup() {
+    // Logo personalizzato
+    add_theme_support('custom-logo');
+    
+    // Immagini in evidenza
+    add_theme_support('post-thumbnails');
+    
+    // Titolo dinamico
+    add_theme_support('title-tag');
+    
+    // HTML5
+    add_theme_support('html5', array(
+        'search-form', 'comment-form', 'comment-list', 'gallery', 'caption'
+    ));
+    
+    // WooCommerce
+    add_theme_support('woocommerce');
+    add_theme_support('wc-product-gallery-zoom');
+    add_theme_support('wc-product-gallery-lightbox');
+    add_theme_support('wc-product-gallery-slider');
+    
+    // Menu
+    register_nav_menus(array(
+        'primary' => __('Menu Principale', 'gioielli-artigianali'),
+        'footer' => __('Menu Footer', 'gioielli-artigianali')
+    ));
+}
+add_action('after_setup_theme', 'gioielli_setup');
+
+// ENQUEUE STYLES & SCRIPTS
+function gioielli_scripts() {
+    // CSS principale
+    wp_enqueue_style('gioielli-style', get_stylesheet_directory_uri() . '/assets/css/style.css', array(), '1.0.0');
+    
+    // Font Awesome
+    wp_enqueue_style('font-awesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+    
+    // JavaScript principale
+    wp_enqueue_script('gioielli-main', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), '1.0.0', true);
+    
+    // Cookie Banner
+    wp_enqueue_script('cookie-banner', get_template_directory_uri() . '/assets/js/cookie-banner.js', array(), '1.0.0', true);
+    
+    // Schema.org
+    wp_enqueue_script('schema-org', get_template_directory_uri() . '/assets/js/schema-org.js', array(), '1.0.0', true);
+    
+    // Localizza script (passa dati PHP a JS)
+    wp_localize_script('gioielli-main', 'gioielliData', array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce' => wp_create_nonce('gioielli_nonce'),
+        'site_url' => get_site_url()
+    ));
+}
+add_action('wp_enqueue_scripts', 'gioielli_scripts');
+
+// WOOCOMMERCE: Rimuovi stili default (usiamo i nostri)
+add_filter('woocommerce_enqueue_styles', '__return_empty_array');
+
+// WOOCOMMERCE: Personalizza numero prodotti per pagina
+add_filter('loop_shop_per_page', function() { return 12; });
+
+// WOOCOMMERCE: Aggiungi supporto carrello AJAX
+add_filter('woocommerce_add_to_cart_fragments', function($fragments) {
+    ob_start();
+    ?>
+    <span class="cart-count"><?php echo WC()->cart->get_cart_contents_count(); ?></span>
+    <?php
+    $fragments['.cart-count'] = ob_get_clean();
+    return $fragments;
+});
+
+// SICUREZZA: Disabilita XML-RPC
+add_filter('xmlrpc_enabled', '__return_false');
+
+// PERFORMANCE: Disabilita emoji
+remove_action('wp_head', 'print_emoji_detection_script', 7);
+remove_action('wp_print_styles', 'print_emoji_styles');
+
+?>
+
+
+PASSO 4 - CREA header.php
+───────────────────────────────────────────────────────────────────────
+
+Copia l'header dal nostro index.html e adatta così:
+
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+    <meta charset="<?php bloginfo('charset'); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <!-- Social icons statico o da options -->
+        </div>
+        <div class="top-bar-right">
+            <?php if (function_exists('icl_get_languages')): ?>
+            <div class="language-selector">
+                <?php 
+                $languages = icl_get_languages('skip_missing=0');
+                foreach($languages as $lang): ?>
+                    <a href="<?php echo $lang['url']; ?>">
+                        <?php echo $lang['native_name']; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-main">
+        <div class="container">
+            <?php if (has_custom_logo()): ?>
+                <?php the_custom_logo(); ?>
+            <?php else: ?>
+                <a href="<?php echo home_url(); ?>" class="logo">
+                    <?php bloginfo('name'); ?>
+                </a>
+            <?php endif; ?>
+            
+            <!-- Search form WooCommerce -->
+            <?php if (class_exists('WooCommerce')): ?>
+            <div class="header-search">
+                <?php get_product_search_form(); ?>
+            </div>
+            <?php endif; ?>
+            
+            <div class="header-icons">
+                <a href="<?php echo wc_get_account_endpoint_url('dashboard'); ?>" class="header-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="#" class="header-icon wishlist-icon">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count">0</span>
+                </a>
+                <a href="<?php echo wc_get_cart_url(); ?>" class="header-icon cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count"><?php echo WC()->cart->get_cart_contents_count(); ?></span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="nav">
+        <div class="container">
+            <?php 
+            wp_nav_menu(array(
+                'theme_location' => 'primary',
+                'container' => false,
+                'menu_class' => 'nav-menu',
+                'fallback_cb' => false
+            ));
+            ?>
+        </div>
+    </nav>
+</header>
+
+
+PASSO 5 - CREA footer.php
+───────────────────────────────────────────────────────────────────────
+
+<footer class="footer">
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Colonna 1 -->
+                <div class="footer-col">
+                    <h3><?php _e('Informazioni', 'gioielli-artigianali'); ?></h3>
+                    <ul>
+                        <li><a href="<?php echo get_permalink(get_page_by_path('about')); ?>">
+                            <?php _e('Chi Siamo', 'gioielli-artigianali'); ?>
+                        </a></li>
+                        <!-- Altri link -->
+                    </ul>
+                </div>
+                <!-- Altre colonne... -->
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>&copy; <?php echo date('Y'); ?> <?php bloginfo('name'); ?></p>
+        </div>
+    </div>
+</footer>
+
+<?php wp_footer(); ?>
+</body>
+</html>
+
+
+PASSO 6 - CREA index.php e altre pagine
+───────────────────────────────────────────────────────────────────────
+
+Per ogni pagina, usa la struttura:
+
+<?php get_header(); ?>
+
+<main class="main-content">
+    <?php if (have_posts()): while (have_posts()): the_post(); ?>
+        
+        <h1><?php the_title(); ?></h1>
+        <div class="content">
+            <?php the_content(); ?>
+        </div>
+        
+    <?php endwhile; endif; ?>
+</main>
+
+<?php get_footer(); ?>
+
+
+═══════════════════════════════════════════════════════════════════════
+
+3. METODO 2: ELEMENTOR + WOOCOMMERCE (Consigliato Principianti)
+═══════════════════════════════════════════════════════════════════════
+
+VANTAGGI: Facile, visuale, no code necessario
+SVANTAGGI: Dipendenza da plugin, può essere più lento
+TEMPO: 2-3 ore
+
+PASSO 1 - INSTALLA PLUGIN
+───────────────────────────────────────────────────────────────────────
+
+□ Elementor (gratis) o Elementor Pro (€49/anno - consigliato)
+□ WooCommerce (gratis)
+□ ElementsKit (gratis - widget extra)
+
+Dashboard → Plugin → Aggiungi Nuovo → cerca e installa
+
+PASSO 2 - IMPORTA CSS CUSTOM
+───────────────────────────────────────────────────────────────────────
+
+1. Dashboard → Aspetto → Personalizza → CSS Aggiuntivo
+2. Copia/Incolla TUTTO il contenuto di css/style.css
+3. Pubblica
+
+PASSO 3 - CREA HEADER/FOOTER CON ELEMENTOR
+───────────────────────────────────────────────────────────────────────
+
+1. Dashboard → Template → Theme Builder → Header
+2. "Add New Header"
+3. Scegli template vuoto
+4. Ricrea l'header usando i widget Elementor:
+   - Container con logo
+   - Menu widget
+   - Search widget
+   - Icone carrello/account
+5. Imposta condizioni: Display su "Entire Site"
+6. Pubblica
+
+Ripeti per Footer.
+
+PASSO 4 - CREA HOMEPAGE
+───────────────────────────────────────────────────────────────────────
+
+1. Pagine → Aggiungi Nuova → "Home"
+2. "Modifica con Elementor"
+3. Ricrea sezioni della homepage:
+   - Hero Slider (usa widget Slides)
+   - Categorie (Grid widget)
+   - Prodotti in evidenza (WooCommerce Products widget)
+   - Sezione About
+   - USP section
+4. Impostazioni → Lettura → Imposta come homepage
+5. Pubblica
+
+PASSO 5 - AGGIUNGI JAVASCRIPT
+───────────────────────────────────────────────────────────────────────
+
+1. Installa plugin "Insert Headers and Footers" (gratis)
+2. Dashboard → Impostazioni → Insert Headers and Footers
+3. Nel campo "Scripts in Footer", incolla:
+
+<script src="/wp-content/uploads/js/main.js"></script>
+<script src="/wp-content/uploads/js/cookie-banner.js"></script>
+<script src="/wp-content/uploads/js/schema-org.js"></script>
+
+4. Via FTP, carica i file JS in /wp-content/uploads/js/
+5. Salva
+
+═══════════════════════════════════════════════════════════════════════
+
+4. METODO 3: TEMA PREMIUM PERSONALIZZATO (Bilanciato)
+═══════════════════════════════════════════════════════════════════════
+
+VANTAGGI: Veloce da setup, buone performance, supporto
+SVANTAGGI: Costo tema (~€60), personalizzazione limitata
+TEMPO: 3-4 ore
+
+TEMI CONSIGLIATI:
+
+1. ASTRA (€47/anno) + Elementor
+   - Tema leggerissimo
+   - Perfetta integrazione WooCommerce
+   - Import demo con 1 click
+
+2. FLATSOME (~€59 once)
+   - Tema specifico per e-commerce
+   - Visual builder integrato
+   - Tantissimi template
+
+3. STOREFRONT (Gratis!)
+   - Tema ufficiale WooCommerce
+   - Gratuito e ottimizzato
+   - Personalizzabile con child theme
+
+SETUP RAPIDO CON ASTRA:
+
+1. Acquista e installa Astra Pro
+2. Installa "Starter Templates" (plugin Astra)
+3. Importa template "Jewelry Store"
+4. Personalizza colori/font tramite Customizer
+5. Aggiungi il nostro CSS custom in Aspetto → Personalizza → CSS Aggiuntivo
+6. Modifica header/footer con Elementor
+7. Fine!
+
+═══════════════════════════════════════════════════════════════════════
+
+5. CONFIGURAZIONE WOOCOMMERCE
+═══════════════════════════════════════════════════════════════════════
+
+DOPO AVER SCELTO IL METODO, CONFIGURA WOOCOMMERCE:
+
+PASSO 1 - SETUP WIZARD
+───────────────────────────────────────────────────────────────────────
+
+1. Dashboard → WooCommerce → Home
+2. Segui wizard:
+   □ Indirizzo negozio (Italia, Euro)
+   □ Settore: Gioielli/Accessori
+   □ Tipo prodotti: Fisici
+   □ NO dropshipping
+   □ NO abbonamenti
+   □ SI spedizioni
+   □ Imposta gateway pagamento (vedi sezione 6)
+3. Completa setup
+
+PASSO 2 - IMPOSTAZIONI GENERALI
+───────────────────────────────────────────────────────────────────────
+
+WooCommerce → Impostazioni → Generali:
+
+□ Indirizzo: Via dell'Artigiano, 123 - Milano
+□ Paese di vendita: Italia + Europa + Worldwide
+□ Posizione negozio: Italia
+□ Valuta: Euro (€)
+□ Formato valuta: €1.234,56
+
+PASSO 3 - PRODOTTI
+───────────────────────────────────────────────────────────────────────
+
+WooCommerce → Impostazioni → Prodotti:
+
+Generali:
+□ Pagina negozio: Shop
+□ Unità peso: g (grammi)
+□ Unità dimensioni: cm
+
+Inventario:
+☑ Gestisci giacenze
+☑ Nascondi prodotti esauriti dal catalogo
+□ Soglia scorte basse: 5
+
+Visualizzazione:
+□ Prodotti per pagina: 12
+□ Righe prodotti: 4
+□ Ordina per: Popolarità
+
+PASSO 4 - SPEDIZIONI
+───────────────────────────────────────────────────────────────────────
+
+WooCommerce → Impostazioni → Spedizione:
+
+ZONA 1: ITALIA
+□ Nome: Italia
+□ Regioni: Italia
+□ Metodi spedizione:
+  1. Spedizione Gratuita
+     - Ordine minimo: €50
+  2. Tariffa Fissa
+     - Costo: €4.90
+     - Descrizione: "Spedizione Standard 2-3 giorni"
+
+ZONA 2: EUROPA
+□ Nome: Europa
+□ Regioni: Europa (escludi Italia)
+□ Metodi:
+  1. Gratuita (ordine min €100)
+  2. Tariffa Fissa €9.90
+
+ZONA 3: RESTO DEL MONDO
+□ Nome: Internazionale
+□ Regioni: Tutto il mondo
+□ Metodi:
+  1. Gratuita (ordine min €150)
+  2. Tariffa Fissa €19.90
+
+PASSO 5 - TASSE
+───────────────────────────────────────────────────────────────────────
+
+WooCommerce → Impostazioni → Imposte:
+
+☑ Abilita imposte
+□ Prezzi inseriti: IVA inclusa
+□ Calcola imposta in base a: Indirizzo spedizione
+□ Classe spedizione: Standard
+□ Arrotonda a: 2 decimali
+
+Aliquote Standard:
+- IT: 22% IVA
+- (Altre nazioni EU: vedi requisiti specifici)
+
+PASSO 6 - AGGIUNGI PRODOTTI
+───────────────────────────────────────────────────────────────────────
+
+Prodotti → Aggiungi Nuovo:
+
+Per ogni gioiello:
+1. Titolo: "Collana Argento Rosa Selvatica"
+2. Descrizione lunga (SEO-friendly)
+3. Descrizione breve (visibile in scheda prodotto)
+4. Dati prodotto:
+   □ Prezzo regolare: €79.90
+   □ Prezzo scontato: (se in offerta)
+   □ SKU: COLL001
+   □ Gestisci giacenze: SI
+   □ Giacenze: 15
+   □ Peso: 12g
+   □ Dimensioni: (se rilevanti)
+5. Categorie: Collane
+6. Tag: argento, rosa, fiori, donna
+7. Immagine prodotto (800x800px)
+8. Galleria immagini (4-6 foto)
+9. Pubblica
+
+SUGGERIMENTO: Usa il file CSV incluso (template_import_prodotti_gioielli.csv)
+per import massivo via WooCommerce → Prodotti → Importa
+
+═══════════════════════════════════════════════════════════════════════
+
+6. INTEGRAZIONE PAGAMENTI
+═══════════════════════════════════════════════════════════════════════
+
+PAYPAL
+───────────────────────────────────────────────────────────────────────
+
+1. Dashboard → WooCommerce → Impostazioni → Pagamenti
+2. Attiva "PayPal Standard"
+3. Gestisci → Impostazioni:
+   □ Email PayPal: pagamenti@gioielliartigianali.it
+   □ Modalità: Live (dopo test in Sandbox)
+   □ Titolo: "PayPal - Paga con carta o conto PayPal"
+   ☑ Abilita pagamento PayPal
+   ☑ Logging
+
+4. Testa ordine
+
+STRIPE (CARTE DI CREDITO)
+───────────────────────────────────────────────────────────────────────
+
+1. Installa plugin "WooCommerce Stripe Payment Gateway"
+2. Crea account su stripe.com/it
+3. Dashboard Stripe → Sviluppatori → Chiavi API
+4. Copia:
+   - Publishable key (pk_live_xxx)
+   - Secret key (sk_live_xxx)
+5. WooCommerce → Impostazioni → Pagamenti → Stripe
+   □ Incolla chiavi
+   ☑ Abilita Stripe
+   ☑ Acquisti test (prima fase)
+   ☑ Salva carte (per clienti registrati)
+6. Test con carte demo
+7. Passa a modalità Live
+
+BONIFICO BANCARIO
+───────────────────────────────────────────────────────────────────────
+
+WooCommerce → Impostazioni → Pagamenti → Bonifico:
+□ Abilita
+□ Titolo: "Bonifico Bancario"
+□ Descrizione: "Effettua il pagamento direttamente sul nostro conto bancario..."
+□ Istruzioni: 
+  "Banca: [nome banca]
+   IBAN: IT12 3456 7890 1234 5678 9012
+   Intestatario: Gioielli Artigianali S.r.l.
+   Causale: Ordine #[numero_ordine]"
+
+CONTRASSEGNO (opzionale)
+───────────────────────────────────────────────────────────────────────
+
+Installa plugin "WooCommerce Cash on Delivery"
+Configura supplemento €5
+
+═══════════════════════════════════════════════════════════════════════
+
+7. CONFIGURAZIONE EMAIL
+═══════════════════════════════════════════════════════════════════════
+
+PROBLEMA: WordPress mail() spesso finisce in spam!
+
+SOLUZIONE: Usa SMTP
+
+METODO CONSIGLIATO - SENDGRID (100 email/giorno gratis)
+───────────────────────────────────────────────────────────────────────
+
+1. Registrati su sendgrid.com
+2. Verifica email sender (noreply@gioielliartigianali.it)
+3. Genera API Key
+4. Installa plugin "WP Mail SMTP"
+5. Configurazione:
+   □ From Email: noreply@gioielliartigianali.it
+   □ From Name: Gioielli Artigianali
+   □ Mailer: SendGrid
+   □ API Key: [tua chiave]
+6. Invia email di test
+7. ✅ Fatto!
+
+ALTERNATIVE:
+- Mailgun (gratuito fino a 1000 email/mese)
+- Amazon SES (molto economico)
+- Gmail SMTP (solo per volumi bassi)
+
+PERSONALIZZA TEMPLATE EMAIL
+───────────────────────────────────────────────────────────────────────
+
+1. Installa plugin "WooCommerce Email Customizer"
+2. WooCommerce → Impostazioni → Email
+3. Per ogni tipo email (ordine, spedizione, etc.):
+   □ Personalizza colori
+   □ Aggiungi logo
+   □ Modifica testi
+   □ Anteprima e testa
+
+OPPURE usa i nostri template HTML:
+- Copia email-templates/order-confirmation.html
+- Adatta con i merge tags WooCommerce
+- Installa via plugin o codice custom
+
+═══════════════════════════════════════════════════════════════════════
+
+8. MULTILINGUA (WPML)
+═══════════════════════════════════════════════════════════════════════
+
+SETUP WPML
+───────────────────────────────────────────────────────────────────────
+
+1. Acquista WPML Multilingual CMS (€99/anno)
+2. Scarica + Installa:
+   - WPML Multilingual CMS
+   - WPML String Translation
+   - WPML Translation Management
+   - WPML Media Translation (opzionale)
+   - WooCommerce Multilingual
+
+3. Attiva con licenza
+
+4. WPML → Languages:
+   □ Lingue attive: IT, EN, ES, DE, RO, RU
+   □ Lingua default: Italiano
+   □ Directory linguaggio: Diverse lingue in directory
+   □ URL esempio: /it/ /en/ /es/ etc.
+
+5. WPML → WooCommerce Multilingual:
+   □ ☑ Abilita
+   □ ☑ Sincronizza attributi prodotto
+   □ Valute multiple: abilita se serve (€, $, £)
+
+TRADUCI CONTENUTI
+───────────────────────────────────────────────────────────────────────
+
+OPZIONE A - Traduzione Manuale:
+1. Vai su Pagina/Prodotto
+2. Vedi flag lingue nella sidebar
+3. Click "+" per aggiungere traduzione
+4. Traduci tutti i campi
+5. Pubblica
+
+OPZIONE B - Traduzione Automatica (consigliato per velocità):
+1. WPML → Translation Management
+2. Seleziona Translation Service: Google Translate o DeepL
+3. Inserisci API key
+4. Seleziona contenuti da tradurre
+5. Click "Invia a traduzione"
+6. Rivedi e correggi traduzioni automatiche
+
+TRADUCI STRINGHE TEMA
+───────────────────────────────────────────────────────────────────────
+
+1. WPML → String Translation
+2. Cerca stringhe come "Aggiungi al carrello", "Spedizione gratuita", etc.
+3. Traduci in tutte le lingue
+
+MULTI-VALUTA (opzionale)
+───────────────────────────────────────────────────────────────────────
+
+1. WPML → WooCommerce Multilingual → Multi-currency
+2. Abilita valute:
+   - EUR (€) per IT, ES, DE, FR
+   - USD ($) per EN (se vendi in USA)
+   - RON per RO
+   - RUB per RU
+3. Imposta tassi cambio (automatici o manuali)
+4. ✅ Il sito mostra prezzi nella valuta locale!
+
+═══════════════════════════════════════════════════════════════════════
+
+9. SEO E PERFORMANCE
+═══════════════════════════════════════════════════════════════════════
+
+SEO - YOAST SEO O RANK MATH
+───────────────────────────────────────────────────────────────────────
+
+1. Installa "Yoast SEO" (gratis) o "Rank Math" (gratis, più features)
+
+2. Configurazione Wizard:
+   □ Tipo sito: E-commerce / Negozio Online
+   □ Organizzazione: Gioielli Artigianali S.r.l.
+   □ Social profiles (Facebook, Instagram, etc.)
+
+3. Per ogni pagina/prodotto:
+   □ Focus keyword
+   □ Meta description (155 caratteri)
+   □ Snippet preview
+   □ Leggibilità OK (verde)
+
+4. Sitemap XML:
+   - Generato automaticamente
+   - URL: tuosito.it/sitemap.xml
+   - Invia a Google Search Console
+
+5. Schema.org:
+   - Rank Math: automatico per prodotti WooCommerce
+   - Oppure usa il nostro schema-org.js
+
+GOOGLE SEARCH CONSOLE
+───────────────────────────────────────────────────────────────────────
+
+1. Vai su search.google.com/search-console
+2. Aggiungi proprietà: www.gioielliartigianali.it
+3. Verifica (plugin Yoast facilita)
+4. Invia sitemap: tuosito.it/sitemap.xml
+5. Monitora indicizzazione e posizionamento
+
+GOOGLE ANALYTICS 4
+───────────────────────────────────────────────────────────────────────
+
+1. Crea account su analytics.google.com
+2. Crea proprietà GA4
+3. Ottieni Measurement ID (G-XXXXXXXXXX)
+4. Metodo A: Installa plugin "Site Kit by Google"
+5. Metodo B: Manuale:
+   - Plugin "Insert Headers and Footers"
+   - Incolla tracking code in Header
+
+PERFORMANCE
+───────────────────────────────────────────────────────────────────────
+
+PLUGIN ESSENZIALI:
+
+1. CACHE: WP Rocket (€49/anno) o W3 Total Cache (gratis)
+   □ Abilita page caching
+   □ Minify CSS/JS
+   □ LazyLoad immagini
+   □ Database cleanup
+
+2. IMMAGINI: ShortPixel o Imagify
+   □ Compressione automatica upload
+   □ Ottimizza esistenti (bulk)
+   □ WebP conversion
+
+3. CDN: Cloudflare (gratis!)
+   □ Registra dominio
+   □ Cambia nameserver
+   □ Abilita cache + minify
+   □ SSL automatico
+
+TARGET PERFORMANCE:
+- PageSpeed: 90+ mobile, 95+ desktop
+- Caricamento: <2 secondi
+- First Contentful Paint: <1.8s
+
+═══════════════════════════════════════════════════════════════════════
+
+10. SICUREZZA
+═══════════════════════════════════════════════════════════════════════
+
+ESSENZIALE - DA FARE SUBITO!
+───────────────────────────────────────────────────────────────────────
+
+□ Carica .htaccess incluso nel progetto via FTP
+□ Installa Wordfence Security (gratis) o iThemes Security
+□ Abilita Firewall
+□ Abilita 2FA per admin
+□ Cambia tutte le password default
+□ Nascondi wp-admin (Wordfence feature)
+□ Limita tentativi login
+□ Scansione malware settimanale
+□ Installa SSL certificato (Let's Encrypt gratis)
+□ Force HTTPS in wp-config.php:
+  define('FORCE_SSL_ADMIN', true);
+
+BACKUP AUTOMATICI
+───────────────────────────────────────────────────────────────────────
+
+1. Installa UpdraftPlus (gratis)
+2. Collega Google Drive o Dropbox
+3. Programma:
+   - Database: giornaliero ore 3:00 AM
+   - File: settimanale domenica 2:00 AM
+4. Retention: 30 copie
+5. TEST restore mensile!
+
+MONITORAGGIO
+───────────────────────────────────────────────────────────────────────
+
+- Wordfence: email alert per login sospetti
+- Uptime monitoring: UptimeRobot (gratis)
+- Google Security Checkup
+
+═══════════════════════════════════════════════════════════════════════
+
+11. TESTING E LANCIO
+═══════════════════════════════════════════════════════════════════════
+
+CHECKLIST PRE-LANCIO
+───────────────────────────────────────────────────────────────────────
+
+FUNZIONALITÀ:
+□ Ordine test completato (ogni gateway pagamento)
+□ Email conferma ricevuta e formattata
+□ Carrello funziona
+□ Checkout funziona
+□ Account utente creato e accessibile
+□ Ricerca prodotti funziona
+□ Filtri shop funzionano
+□ Mobile 100% funzionale
+□ Form contatti invia email
+□ Cookie banner appare e salva preferenze
+
+CONTENUTI:
+□ Tutti prodotti caricati con immagini
+□ Descrizioni complete
+□ Prezzi corretti
+□ Giacenze corrette
+□ Privacy Policy pubblicata e linkata
+□ Cookie Policy pubblicata
+□ Termini e Condizioni pubblicati
+□ FAQ pubblicate
+□ Pagina Spedizioni completa
+□ Pagina Chi Siamo completa
+
+LEGALE:
+□ Privacy Policy aggiornata con dati reali
+□ Cookie banner GDPR compliant
+□ Termini verificati (consulta legale se possibile)
+□ P.IVA e dati societari corretti ovunque
+□ Cookie policy con tutte le categorie
+
+TECNICO:
+□ SSL attivo (https://)
+□ Backup configurati
+□ Firewall attivo
+□ 2FA admin abilitato
+□ Tutte password cambiate
+□ .htaccess caricato
+□ robots.txt ottimizzato
+□ sitemap.xml inviato a Google
+□ Analytics funzionante
+□ Email SMTP funzionanti (no spam)
+
+PERFORMANCE:
+□ PageSpeed >85
+□ Tutte immagini ottimizzate
+□ Cache attiva
+□ CDN attivo (Cloudflare)
+□ LazyLoad attivo
+
+TEST BROWSER:
+□ Chrome desktop
+□ Firefox desktop
+□ Safari desktop
+□ Chrome mobile (Android)
+□ Safari mobile (iPhone)
+
+LANCIO!
+───────────────────────────────────────────────────────────────────────
+
+1. Togli "Manutenzione" o "Coming Soon"
+2. Invia email a lista clienti/contatti
+3. Post social media
+4. Pubblicità (Facebook Ads, Google Ads)
+5. Monitora prime 48 ore intensamente
+
+═══════════════════════════════════════════════════════════════════════
+
+12. TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════
+
+PROBLEMA: CSS non carica correttamente
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. Svuota cache (plugin + browser)
+2. Verifica percorso file CSS in functions.php
+3. Controlla permessi file (644)
+
+PROBLEMA: JavaScript non funziona
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. Controlla console browser (F12) per errori
+2. Verifica che jQuery sia caricato
+3. Controlla conflitti con altri plugin
+4. Disabilita plugin uno alla volta per identificare conflitto
+
+PROBLEMA: Email non arrivano
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. Usa SMTP (WP Mail SMTP plugin)
+2. Test invio da WooCommerce → Impostazioni → Email
+3. Controlla spam
+4. Verifica email sender sia verificata (SendGrid, Mailgun)
+
+PROBLEMA: Pagamenti non funzionano
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. Verifica API keys corrette
+2. Controlla modalità (Test vs Live)
+3. Leggi log errori: WooCommerce → Stato → Log
+4. Testa in modalità sandbox prima
+5. Verifica SSL attivo (https)
+
+PROBLEMA: Prodotti non si vedono
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. WooCommerce → Stato → Strumenti → Rigenera lookup tabelle prodotti
+2. Permalink: Impostazioni → Permalink → Salva (anche se non cambi nulla)
+3. Verifica visibilità prodotto: "Catalogo e ricerca"
+
+PROBLEMA: Sito lento
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. Installa plugin cache (WP Rocket)
+2. Ottimizza immagini (ShortPixel)
+3. Abilita CDN (Cloudflare)
+4. Disabilita plugin non essenziali
+5. Usa hosting performante (upgrade piano)
+6. Minify CSS/JS
+
+PROBLEMA: Traduzioni WPML non funzionano
+───────────────────────────────────────────────────────────────────────
+SOLUZIONE:
+1. WPML → Supporto → Troubleshooting
+2. Sincronizza prodotti WooCommerce
+3. Rigenera .mo files
+4. Svuota cache
+
+═══════════════════════════════════════════════════════════════════════
+
+📞 SUPPORTO
+═══════════════════════════════════════════════════════════════════════
+
+RISORSE UFFICIALI:
+- WordPress: wordpress.org/support/
+- WooCommerce: woocommerce.com/documentation/
+- WPML: wpml.org/documentation/
+- Elementor: elementor.com/help/
+
+FORUM ITALIANI:
+- WordPress Italia: wordpress.org/support/forum/italian
+- Facebook: Gruppi WordPress / WooCommerce Italia
+
+ASSUMI UN ESPERTO (se necessario):
+- Fiverr: cerca "wordpress woocommerce integration"
+- Upwork: "WordPress Developer"
+- Codeable: piattaforma specializzata WordPress
+Costo: €200-800 per integrazione completa
+
+═══════════════════════════════════════════════════════════════════════
+
+✅ CONGRATULAZIONI!
+═══════════════════════════════════════════════════════════════════════
+
+Se hai seguito questa guida, ora hai:
+
+✅ E-commerce WordPress + WooCommerce funzionante
+✅ Design HTML/CSS integrato
+✅ Pagamenti configurati
+✅ Email SMTP funzionanti
+✅ Multilingua (se WPML)
+✅ SEO ottimizzato
+✅ Sicurezza implementata
+✅ Performance ottimizzate
+✅ GDPR compliant
+✅ Pronto per vendere! 🚀
+
+═══════════════════════════════════════════════════════════════════════
+
+💎 Buon E-commerce! 💎
+
+═══════════════════════════════════════════════════════════════════════

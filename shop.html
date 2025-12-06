@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop gioielli artigianali italiani - Scopri la nostra collezione completa">
+    <title>Shop | Gioielli Artigianali</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .shop-page {
+            padding: 40px 0;
+        }
+        
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .shop-sidebar {
+            background-color: var(--bg-light);
+            padding: 30px 20px;
+            border-radius: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .filter-group {
+            margin-bottom: 30px;
+        }
+        
+        .filter-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+        
+        .filter-option input[type="checkbox"],
+        .filter-option input[type="radio"] {
+            cursor: pointer;
+        }
+        
+        .filter-option label {
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .filter-option .count {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .shop-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--bg-light);
+            border-radius: 10px;
+        }
+        
+        .results-count {
+            color: var(--text-light);
+        }
+        
+        .sort-select {
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            background-color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .shop-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .shop-sidebar {
+                position: static;
+            }
+            
+            .shop-toolbar {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <span>📞 +39 123 456 7890</span>
+            </div>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <select id="language">
+                    <option value="it">🇮🇹 Italiano</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="de">🇩🇪 Deutsch</option>
+                    <option value="ro">🇷🇴 Română</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-main">
+            <div class="container">
+                <a href="../index.html" class="logo">
+                    Gioielli Artigianali
+                </a>
+                
+                <div class="search-bar">
+                    <form action="shop.html" method="get">
+                        <input type="text" name="q" placeholder="Cerca gioielli...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                
+                <div class="header-icons">
+                    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <a href="account.html" class="header-icon"><i class="fas fa-user"></i></a>
+                    <a href="wishlist.html" class="header-icon">
+                        <i class="fas fa-heart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item">
+                        <a href="shop.html" class="nav-link">Shop <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="shop.html" class="dropdown-link">Tutti i Prodotti</a></li>
+                            <li><a href="shop.html?cat=collane" class="dropdown-link">Collane</a></li>
+                            <li><a href="shop.html?cat=bracciali" class="dropdown-link">Bracciali</a></li>
+                            <li><a href="shop.html?cat=orecchini" class="dropdown-link">Orecchini</a></li>
+                            <li><a href="shop.html?cat=anelli" class="dropdown-link">Anelli</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">Chi Siamo</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contatti</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                <li class="breadcrumb-item">Shop</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SHOP CONTENT -->
+    <div class="shop-page">
+        <div class="container">
+            <h1 class="section-title">Tutti i Prodotti</h1>
+            
+            <div class="shop-layout">
+                <!-- SIDEBAR FILTERS -->
+                <aside class="shop-sidebar">
+                    <div class="filter-group">
+                        <h3>Categorie</h3>
+                        <div class="filter-option">
+                            <input type="radio" name="category" id="cat-all" value="all" checked>
+                            <label for="cat-all">Tutti i Prodotti</label>
+                            <span class="count">(6)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="category" id="cat-collane" value="collane">
+                            <label for="cat-collane">Collane</label>
+                            <span class="count">(2)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="category" id="cat-bracciali" value="bracciali">
+                            <label for="cat-bracciali">Bracciali</label>
+                            <span class="count">(1)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="category" id="cat-orecchini" value="orecchini">
+                            <label for="cat-orecchini">Orecchini</label>
+                            <span class="count">(1)</span>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="category" id="cat-anelli" value="anelli">
+                            <label for="cat-anelli">Anelli</label>
+                            <span class="count">(1)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Fascia di Prezzo</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price1">
+                            <label for="price1">Sotto €50</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price2">
+                            <label for="price2">€50 - €100</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price3">
+                            <label for="price3">€100 - €200</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="price4">
+                            <label for="price4">Oltre €200</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Disponibilità</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="instock" checked>
+                            <label for="instock">In Stock</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-outline" style="width: 100%;" onclick="filterProducts('all', 'default')">
+                        Reset Filtri
+                    </button>
+                </aside>
+                
+                <!-- PRODUCTS AREA -->
+                <div class="shop-main">
+                    <div class="shop-toolbar">
+                        <div class="results-count">Mostrando <strong>6</strong> prodotti</div>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="default">Ordina per: Popolarità</option>
+                            <option value="price-low">Prezzo: Basso → Alto</option>
+                            <option value="price-high">Prezzo: Alto → Basso</option>
+                            <option value="name">Nome: A → Z</option>
+                        </select>
+                    </div>
+                    
+                    <div class="products-grid" id="shopProducts">
+                        <!-- Products loaded via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-column">
+                    <h3>Informazioni</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Chi Siamo</a>
+                        <a href="contact.html">Contatti</a>
+                        <a href="#">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Assistenza</h3>
+                    <div class="footer-links">
+                        <a href="faq.html">FAQ</a>
+                        <a href="shipping.html">Spedizioni</a>
+                        <a href="returns.html">Resi e Rimborsi</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legale</h3>
+                    <div class="footer-links">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="cookies.html">Cookie Policy</a>
+                        <a href="terms.html">Termini e Condizioni</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="La tua email" required>
+                        <button type="submit">Iscriviti</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="container">
+                    <div class="footer-bottom-content">
+                        <p>&copy; 2025 Gioielli Artigianali. Tutti i diritti riservati.</p>
+                        <div class="payment-methods">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Category filter handlers
+        document.querySelectorAll('input[name="category"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const category = e.target.value;
+                const sortBy = document.getElementById('sortSelect').value;
+                filterProducts(category, sortBy);
+            });
+        });
+        
+        // Sort handler
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            const sortBy = e.target.value;
+            const category = document.querySelector('input[name="category"]:checked').value;
+            filterProducts(category, sortBy);
+        });
+    </script>
+</body>
+</html>

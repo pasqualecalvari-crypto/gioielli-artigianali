@@ -1,0 +1,304 @@
+═══════════════════════════════════════════════════════════════
+    🔐 CREDENZIALI AMMINISTRATORE - GIOIELLI ARTIGIANALI
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE: Conserva questo file in un luogo SICURO e NON condividerlo!
+⚠️ Cambia TUTTE le password di default alla prima configurazione!
+
+═══════════════════════════════════════════════════════════════
+
+📊 HOSTING E SERVER
+═══════════════════════════════════════════════════════════════
+Provider Hosting: _______________________________________
+Piano: __________________________________________________
+URL Pannello: ___________________________________________
+Username: _______________________________________________
+Password: _______________________________________________
+Server FTP: _____________________________________________
+Porta FTP: ______________________________________________
+Path Pubblico: /public_html o /www
+
+═══════════════════════════════════════════════════════════════
+
+🌐 DOMINIO
+═══════════════════════════════════════════════════════════════
+Dominio: www.gioielliartigianali.it
+Registrar: ______________________________________________
+Username Registrar: _____________________________________
+Password Registrar: _____________________________________
+Scadenza Dominio: ____/____(RINNOVA PRIMA!)
+
+DNS Nameservers:
+- NS1: __________________________________________________
+- NS2: __________________________________________________
+
+═══════════════════════════════════════════════════════════════
+
+🗄️ DATABASE MySQL
+═══════════════════════════════════════════════════════════════
+Nome Database: wp_gioielli_2025
+Host Database: localhost (o IP fornito da hosting)
+Username DB: dbuser_gioielli
+Password DB: [GENERA PASSWORD FORTE 20+ caratteri]
+Porta: 3306
+
+PhpMyAdmin URL: https://tuodominio.it/phpmyadmin
+Username PhpMyAdmin: [stesso di DB]
+Password PhpMyAdmin: [stessa di DB]
+
+BACKUP DATABASE:
+Frequenza: GIORNALIERO (automatico)
+Location backup: /backups/database/
+Ultimo backup: ____/____/________
+
+═══════════════════════════════════════════════════════════════
+
+🔧 WORDPRESS
+═══════════════════════════════════════════════════════════════
+URL Sito: https://www.gioielliartigianali.it
+URL Admin: https://www.gioielliartigianali.it/wp-admin
+
+AMMINISTRATORE PRINCIPALE:
+Username: admin_gioielli
+Email: admin@gioielliartigianali.it
+Password: [GENERA PASSWORD FORTE 20+ caratteri con numeri/simboli]
+Ruolo: Amministratore
+
+EDITOR/GESTORE ORDINI:
+Username: manager_ordini
+Email: ordini@gioielliartigianali.it
+Password: [GENERA PASSWORD FORTE]
+Ruolo: Shop Manager
+
+SALT KEYS (wp-config.php):
+Generare da: https://api.wordpress.org/secret-key/1.1/salt/
+[Inserire nel file wp-config.php]
+
+═══════════════════════════════════════════════════════════════
+
+🛒 WOOCOMMERCE
+═══════════════════════════════════════════════════════════════
+Versione: [ultima stabile]
+API REST Key: wc_key_[GENERA DA WooCommerce > Settings > Advanced > REST API]
+API REST Secret: wc_secret_[GENERA]
+
+═══════════════════════════════════════════════════════════════
+
+💳 GATEWAY PAGAMENTO
+═══════════════════════════════════════════════════════════════
+
+PAYPAL:
+Email Business: pagamenti@gioielliartigianali.it
+Client ID: [GENERA da developer.paypal.com]
+Secret Key: [GENERA]
+Modalità: ☐ Sandbox ☑ Live
+Sandbox Account: sandbox@gioielliartigianali.it
+
+STRIPE:
+Email Account: pagamenti@gioielliartigianali.it
+Publishable Key (Live): pk_live_[GENERA da dashboard.stripe.com]
+Secret Key (Live): sk_live_[GENERA - MAI CONDIVIDERE!]
+Webhook Secret: whsec_[GENERA]
+Test Mode Keys:
+- Publishable: pk_test_[GENERA]
+- Secret: sk_test_[GENERA]
+
+BONIFICO BANCARIO:
+Banca: __________________________________________________
+IBAN: IT__ ____ ____ ____ ____ ____ ___
+Intestatario: Gioielli Artigianali S.r.l.
+BIC/SWIFT: _____________________________________________
+
+═══════════════════════════════════════════════════════════════
+
+📧 EMAIL E SMTP
+═══════════════════════════════════════════════════════════════
+
+EMAIL PRINCIPALI:
+info@gioielliartigianali.it
+ordini@gioielliartigianali.it
+assistenza@gioielliartigianali.it
+privacy@gioielliartigianali.it
+
+SMTP CONFIGURAZIONE (per invio email):
+Provider: [es. SendGrid, Mailgun, SES, Gmail SMTP]
+SMTP Host: smtp.provider.com
+SMTP Port: 587 (TLS) o 465 (SSL)
+Username: _____________________________________________
+Password/API Key: _______________________________________
+Encryption: TLS
+
+SENDGRID (se usato):
+API Key: SG.[GENERA da app.sendgrid.com]
+Email verificata: noreply@gioielliartigianali.it
+
+═══════════════════════════════════════════════════════════════
+
+🔒 CERTIFICATO SSL
+═══════════════════════════════════════════════════════════════
+Provider: Let's Encrypt (gratuito) o altro
+Emesso da: ______________________________________________
+Valido dal: ____/____/______
+Scadenza: ____/____/______ (RINNOVA PRIMA!)
+Auto-rinnovo: ☑ Attivo ☐ Manuale
+
+═══════════════════════════════════════════════════════════════
+
+🔐 FIREWALL E SICUREZZA
+═══════════════════════════════════════════════════════════════
+
+WORDFENCE:
+API Key: [GENERA da wordfence.com dopo installazione plugin]
+Livello: ☐ Free ☑ Premium (consigliato)
+
+CLOUDFLARE (opzionale):
+Email Account: __________________________________________
+API Key: ________________________________________________
+Zone ID: ________________________________________________
+
+2FA (Autenticazione a Due Fattori):
+App usata: Google Authenticator / Authy
+Backup codes: [SALVA in luogo sicuro!]
+1. ______________________
+2. ______________________
+3. ______________________
+
+═══════════════════════════════════════════════════════════════
+
+🌍 SERVIZI MULTILINGUA
+═══════════════════════════════════════════════════════════════
+
+WPML:
+Account Email: ___________________________________________
+Site Key: ________________________________________________
+Version: Premium / Agency
+
+═══════════════════════════════════════════════════════════════
+
+📊 ANALYTICS E TRACKING
+═══════════════════════════════════════════════════════════════
+
+GOOGLE ANALYTICS 4:
+Property ID: G-XXXXXXXXXX
+Measurement ID: G-XXXXXXXXXX
+Email Account: analytics@gioielliartigianali.it
+
+GOOGLE SEARCH CONSOLE:
+URL Property: https://www.gioielliartigianali.it
+Verificato: ☐ Sì ☐ No
+
+GOOGLE TAG MANAGER (opzionale):
+Container ID: GTM-XXXXXXX
+
+FACEBOOK PIXEL:
+Pixel ID: ________________________________________________
+Email Account: marketing@gioielliartigianali.it
+
+═══════════════════════════════════════════════════════════════
+
+📱 SOCIAL MEDIA
+═══════════════════════════════════════════════════════════════
+
+FACEBOOK:
+Pagina: facebook.com/gioielliartigianali
+Email: _________________________________________________
+Password: _______________________________________________
+
+INSTAGRAM:
+Username: @gioielliartigianali
+Email: _________________________________________________
+Password: _______________________________________________
+
+PINTEREST:
+Account: pinterest.com/gioielliartigianali
+Email: _________________________________________________
+Password: _______________________________________________
+
+═══════════════════════════════════════════════════════════════
+
+☁️ BACKUP
+═══════════════════════════════════════════════════════════════
+
+UPDRAFTPLUS:
+Remote Storage: Google Drive / Dropbox
+Account Email: backup@gioielliartigianali.it
+Password: _______________________________________________
+
+Schedule:
+- Database: GIORNALIERO ore 03:00
+- Files: SETTIMANALE Domenica ore 02:00
+- Retention: 30 copie
+
+Location Backup:
+- Google Drive: /Backups/GioielliArtigianali/
+- FTP Backup: ftp://backup.server.com/gioielli/
+
+═══════════════════════════════════════════════════════════════
+
+📞 SUPPORTO TECNICO
+═══════════════════════════════════════════════════════════════
+
+Hosting Support:
+Tel: ____________________________________________________
+Email: __________________________________________________
+Chat: ___________________________________________________
+
+WordPress Developer:
+Nome: ___________________________________________________
+Email: __________________________________________________
+Tel: ____________________________________________________
+
+═══════════════════════════════════════════════════════════════
+
+📅 SCADENZE IMPORTANTI
+═══════════════════════════════════════════════════════════════
+
+☐ Rinnovo Dominio: ____/____/______
+☐ Rinnovo Hosting: ____/____/______
+☐ Rinnovo SSL: ____/____/______ (se manuale)
+☐ Rinnovo WPML: ____/____/______
+☐ Rinnovo Wordfence Premium: ____/____/______
+☐ Backup Check: SETTIMANALE (ogni Lunedì)
+☐ Aggiornamenti WordPress: MENSILE (1° del mese)
+☐ Security Scan: MENSILE
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ CHECKLIST SICUREZZA
+═══════════════════════════════════════════════════════════════
+
+☐ Password TUTTE cambiate da default
+☐ 2FA attivato per account admin
+☐ SSL certificato installato e funzionante
+☐ Backup automatici configurati e testati
+☐ Firewall (Wordfence) attivo
+☐ .htaccess sicurezza implementato
+☐ Plugin tutti aggiornati
+☐ WordPress aggiornato all'ultima versione
+☐ Permessi file corretti (644 files, 755 folders)
+☐ wp-config.php protetto
+☐ XML-RPC disabilitato (se non necessario)
+☐ Directory listing disabilitato
+☐ Scan malware eseguito
+
+═══════════════════════════════════════════════════════════════
+
+📝 NOTE AGGIUNTIVE
+═══════════════════════════════════════════════════════════════
+
+[Inserisci qui note, configurazioni speciali, problemi risolti, ecc.]
+
+___________________________________________________________________
+___________________________________________________________________
+___________________________________________________________________
+___________________________________________________________________
+
+═══════════════════════════════════════════════════════════════
+
+Documento creato: ____/____/______
+Ultimo aggiornamento: ____/____/______
+Prossima revisione: ____/____/______
+
+═══════════════════════════════════════════════════════════════
+🔒 FINE DOCUMENTO - CONSERVARE IN LUOGO SICURO! 🔒
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>500 - Errore Server | Gioielli Artigianali</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.error-page{min-height:80vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);padding:40px 20px}
+.error-container{text-align:center;max-width:600px;color:#fff}
+.error-code{font-size:8rem;font-weight:900;margin:0;line-height:1;text-shadow:3px 3px 0 rgba(0,0,0,0.3)}
+.error-title{font-size:2rem;margin:20px 0}
+.error-text{font-size:1.1rem;margin:20px 0;line-height:1.6;opacity:0.9}
+.error-icon{font-size:6rem;margin-bottom:20px;opacity:0.5}
+.error-buttons{display:flex;gap:15px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn-error{padding:12px 30px;background:#fff;color:#764ba2;text-decoration:none;border-radius:5px;font-weight:600;transition:all 0.3s}
+.btn-error:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,0.3)}
+@media (max-width:768px){
+.error-code{font-size:5rem}
+.error-title{font-size:1.5rem}
+}
+</style>
+</head>
+<body>
+<div class="error-page">
+<div class="error-container">
+<div class="error-icon">⚠️</div>
+<h1 class="error-code">500</h1>
+<h2 class="error-title">Errore Interno del Server</h2>
+<p class="error-text">
+Ci dispiace! Si è verificato un errore temporaneo sul nostro server.
+Il nostro team tecnico è stato notificato e sta lavorando per risolvere il problema.
+</p>
+<p class="error-text">
+<strong>Cosa puoi fare:</strong><br>
+• Riprova tra qualche minuto<br>
+• Svuota la cache del browser<br>
+• Contattaci se il problema persiste
+</p>
+<div class="error-buttons">
+<a href="../index.html" class="btn-error">
+<i class="fas fa-home"></i> Torna alla Home
+</a>
+<a href="javascript:location.reload()" class="btn-error">
+<i class="fas fa-sync"></i> Ricarica Pagina
+</a>
+<a href="../pages/contact.html" class="btn-error">
+<i class="fas fa-life-ring"></i> Supporto
+</a>
+</div>
+<p style="margin-top:40px;opacity:0.7;font-size:0.9rem">
+Codice Errore: 500 | Timestamp: <span id="timestamp"></span>
+</p>
+</div>
+</div>
+<script>
+document.getElementById('timestamp').textContent = new Date().toLocaleString('it-IT');
+</script>
+</body>
+</html>

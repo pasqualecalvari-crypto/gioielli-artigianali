@@ -1,0 +1,44 @@
+# robots.txt - Gioielli Artigianali
+# Generato: 5 Dicembre 2025
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /wp-content/plugins/
+Disallow: /wp-content/themes/
+Disallow: /cgi-bin/
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /my-account/
+Disallow: /?s=
+Disallow: /*?*
+Disallow: /thank-you/
+Disallow: /*add-to-cart=*
+
+# Allow important resources
+Allow: /wp-content/uploads/
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Sitemap location
+Sitemap: https://www.gioielliartigianali.it/sitemap.xml
+
+# Crawl-delay for heavy bots
+User-agent: Bingbot
+Crawl-delay: 1
+
+User-agent: Googlebot
+Allow: /
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /

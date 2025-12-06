@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrello | Gioielli Artigianali</title>
+    
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .cart-page {
+            padding: 40px 0;
+            min-height: 60vh;
+        }
+        
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .cart-items {
+            background-color: white;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr 120px 100px 100px 40px;
+            gap: 20px;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .cart-item-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-category {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 5px;
+        }
+        
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background-color: var(--bg-light);
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        
+        .qty-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .cart-item-quantity input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .cart-item-price,
+        .cart-item-total {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .cart-item-remove {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .cart-item-remove:hover {
+            color: var(--error-color);
+        }
+        
+        .cart-summary {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .cart-summary h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: none;
+            padding-top: 20px;
+        }
+        
+        .coupon-form {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .coupon-form input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 2rem;
+            color: var(--success-color);
+        }
+        
+        @media (max-width: 768px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                grid-template-columns: 80px 1fr;
+                gap: 15px;
+            }
+            
+            .cart-item-image {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .cart-item-quantity,
+            .cart-item-price,
+            .cart-item-total {
+                grid-column: 2;
+            }
+            
+            .cart-item-remove {
+                grid-column: 2;
+                justify-self: end;
+            }
+            
+            .cart-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <span>📞 +39 123 456 7890</span>
+            </div>
+            <div class="language-selector">
+                <i class="fas fa-globe"></i>
+                <select id="language">
+                    <option value="it">🇮🇹 Italiano</option>
+                    <option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-main">
+            <div class="container">
+                <a href="../index.html" class="logo">Gioielli Artigianali</a>
+                
+                <div class="search-bar">
+                    <form action="shop.html">
+                        <input type="text" placeholder="Cerca...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                
+                <div class="header-icons">
+                    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <a href="account.html" class="header-icon"><i class="fas fa-user"></i></a>
+                    <a href="wishlist.html" class="header-icon">
+                        <i class="fas fa-heart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">Chi Siamo</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contatti</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <div class="container">
+            <ul class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+                <li class="breadcrumb-item">Carrello</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CART CONTENT -->
+    <div class="cart-page">
+        <div class="container">
+            <h1 class="section-title">Carrello</h1>
+            
+            <div class="cart-layout">
+                <!-- CART ITEMS -->
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded via JavaScript -->
+                </div>
+                
+                <!-- CART SUMMARY -->
+                <div class="cart-summary" id="cartSummary">
+                    <!-- Summary will be loaded via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-column">
+                    <h3>Informazioni</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Chi Siamo</a>
+                        <a href="contact.html">Contatti</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Assistenza</h3>
+                    <div class="footer-links">
+                        <a href="faq.html">FAQ</a>
+                        <a href="shipping.html">Spedizioni</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Legale</h3>
+                    <div class="footer-links">
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="terms.html">Termini</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="container">
+                    <p style="text-align: center;">&copy; 2025 Gioielli Artigianali</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

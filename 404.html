@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>404 - Pagina Non Trovata | Gioielli Artigianali</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.error-page{min-height:80vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5f7fa 0%,#c3cfe2 100%);padding:40px 20px}
+.error-container{text-align:center;max-width:600px}
+.error-code{font-size:8rem;font-weight:900;color:var(--primary-color);margin:0;line-height:1;text-shadow:3px 3px 0 rgba(0,0,0,0.1)}
+.error-title{font-size:2rem;color:var(--text-dark);margin:20px 0}
+.error-text{font-size:1.1rem;color:var(--text-light);margin:20px 0;line-height:1.6}
+.error-icon{font-size:6rem;margin-bottom:20px;opacity:0.3}
+.error-buttons{display:flex;gap:15px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn-error{padding:12px 30px;background:var(--primary-color);color:#fff;text-decoration:none;border-radius:5px;font-weight:600;transition:all 0.3s}
+.btn-error:hover{background:var(--text-dark);transform:translateY(-2px);box-shadow:0 5px 15px rgba(0,0,0,0.2)}
+.btn-error-secondary{background:#6c757d}
+.search-box{margin:30px 0;max-width:400px;margin-left:auto;margin-right:auto}
+.search-box input{width:100%;padding:12px 20px;border:2px solid #ddd;border-radius:25px;font-size:1rem}
+@media (max-width:768px){
+.error-code{font-size:5rem}
+.error-title{font-size:1.5rem}
+.error-buttons{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="error-page">
+<div class="error-container">
+<div class="error-icon">💎</div>
+<h1 class="error-code">404</h1>
+<h2 class="error-title">Oops! Pagina Non Trovata</h2>
+<p class="error-text">
+La pagina che stai cercando potrebbe essere stata spostata, eliminata o non è mai esistita.
+Non preoccuparti, succede anche ai migliori!
+</p>
+<div class="search-box">
+<input type="text" placeholder="🔍 Cerca nel sito..." onkeypress="if(event.key==='Enter') window.location.href='../pages/shop.html'">
+</div>
+<div class="error-buttons">
+<a href="../index.html" class="btn-error">
+<i class="fas fa-home"></i> Torna alla Home
+</a>
+<a href="../pages/shop.html" class="btn-error btn-error-secondary">
+<i class="fas fa-shopping-bag"></i> Vai allo Shop
+</a>
+<a href="../pages/contact.html" class="btn-error btn-error-secondary">
+<i class="fas fa-envelope"></i> Contattaci
+</a>
+</div>
+<p style="margin-top:40px;color:#999;font-size:0.9rem">
+Codice Errore: 404 | Se il problema persiste, <a href="../pages/contact.html" style="color:var(--primary-color)">contattaci</a>
+</p>
+</div>
+</div>
+</body>
+</html>

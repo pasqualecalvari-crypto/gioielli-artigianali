@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Admin Dashboard | Gioielli Artigianali</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body{background:#f4f7fc;font-family:Arial,sans-serif}
+.admin-header{background:#8B4789;color:#fff;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.admin-header h1{margin:0;font-size:1.5rem}
+.admin-nav{display:flex;gap:20px}
+.admin-nav a{color:#fff;text-decoration:none;padding:8px 15px;border-radius:4px;transition:background 0.3s}
+.admin-nav a:hover{background:rgba(255,255,255,0.2)}
+.dashboard{max-width:1400px;margin:30px auto;padding:0 20px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:30px}
+.stat-card{background:#fff;padding:25px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);display:flex;justify-content:space-between;align-items:center}
+.stat-number{font-size:2.5rem;font-weight:700;color:#8B4789}
+.stat-label{color:#666;font-size:0.9rem;margin-top:5px}
+.stat-icon{font-size:3rem;opacity:0.2}
+.section{background:#fff;padding:25px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);margin-bottom:20px}
+.section h2{margin:0 0 20px 0;color:#8B4789;font-size:1.5rem;border-bottom:2px solid #e0e0e0;padding-bottom:10px}
+table{width:100%;border-collapse:collapse}
+table th{background:#f4f4f4;padding:12px;text-align:left;font-weight:600;border-bottom:2px solid #e0e0e0}
+table td{padding:12px;border-bottom:1px solid #f0f0f0}
+table tr:hover{background:#f9f9f9}
+.badge{padding:5px 12px;border-radius:15px;font-size:0.85rem;font-weight:600}
+.badge-success{background:#28a745;color:#fff}
+.badge-warning{background:#ffc107;color:#333}
+.badge-danger{background:#dc3545;color:#fff}
+.badge-info{background:#17a2b8;color:#fff}
+.btn-small{padding:6px 12px;background:#8B4789;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:0.85rem}
+.btn-small:hover{background:#6d356d}
+</style>
+</head>
+<body>
+
+<div class="admin-header">
+<h1>💎 Dashboard Amministratore - Gioielli Artigianali</h1>
+<div class="admin-nav">
+<a href="#"><i class="fas fa-chart-line"></i> Report</a>
+<a href="#"><i class="fas fa-box"></i> Prodotti</a>
+<a href="#"><i class="fas fa-shopping-cart"></i> Ordini</a>
+<a href="#"><i class="fas fa-users"></i> Clienti</a>
+<a href="../index.html"><i class="fas fa-store"></i> Vai al Sito</a>
+<a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
+</div>
+
+<div class="dashboard">
+
+<!-- STATISTICHE -->
+<div class="stats-grid">
+<div class="stat-card">
+<div>
+<div class="stat-number">€12,458</div>
+<div class="stat-label">Vendite Oggi</div>
+</div>
+<div class="stat-icon"><i class="fas fa-euro-sign" style="color:#28a745"></i></div>
+</div>
+
+<div class="stat-card">
+<div>
+<div class="stat-number">23</div>
+<div class="stat-label">Ordini Oggi</div>
+</div>
+<div class="stat-icon"><i class="fas fa-shopping-cart" style="color:#17a2b8"></i></div>
+</div>
+
+<div class="stat-card">
+<div>
+<div class="stat-number">156</div>
+<div class="stat-label">Prodotti Attivi</div>
+</div>
+<div class="stat-icon"><i class="fas fa-gem" style="color:#8B4789"></i></div>
+</div>
+
+<div class="stat-card">
+<div>
+<div class="stat-number">1,234</div>
+<div class="stat-label">Clienti Registrati</div>
+</div>
+<div class="stat-icon"><i class="fas fa-users" style="color:#ffc107"></i></div>
+</div>
+</div>
+
+<!-- ORDINI RECENTI -->
+<div class="section">
+<h2><i class="fas fa-list"></i> Ordini Recenti</h2>
+<table>
+<thead>
+<tr>
+<th>#ID</th>
+<th>Cliente</th>
+<th>Prodotti</th>
+<th>Totale</th>
+<th>Data</th>
+<th>Stato</th>
+<th>Azioni</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>#12589</strong></td>
+<td>Mario Rossi</td>
+<td>Collana Argento Rosa</td>
+<td>€79.90</td>
+<td>05/12/2025 14:30</td>
+<td><span class="badge badge-success">Completato</span></td>
+<td><button class="btn-small">Dettagli</button></td>
+</tr>
+<tr>
+<td><strong>#12588</strong></td>
+<td>Laura Bianchi</td>
+<td>Bracciale Oro Treccia + Orecchini</td>
+<td>€404.90</td>
+<td>05/12/2025 13:15</td>
+<td><span class="badge badge-warning">In Lavorazione</span></td>
+<td><button class="btn-small">Dettagli</button></td>
+</tr>
+<tr>
+<td><strong>#12587</strong></td>
+<td>Giovanni Verdi</td>
+<td>Anello Solitario Argento</td>
+<td>€119.00</td>
+<td>05/12/2025 11:45</td>
+<td><span class="badge badge-info">Spedito</span></td>
+<td><button class="btn-small">Dettagli</button></td>
+</tr>
+<tr>
+<td><strong>#12586</strong></td>
+<td>Anna Neri</td>
+<td>Set Turchese Bohémien</td>
+<td>€129.90</td>
+<td>05/12/2025 09:20</td>
+<td><span class="badge badge-danger">Rimborsato</span></td>
+<td><button class="btn-small">Dettagli</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- PRODOTTI PIÙ VENDUTI -->
+<div class="section">
+<h2><i class="fas fa-star"></i> Prodotti Più Venduti (Questo Mese)</h2>
+<table>
+<thead>
+<tr>
+<th>Prodotto</th>
+<th>Categoria</th>
+<th>Vendite</th>
+<th>Ricavi</th>
+<th>Stock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Collana Argento Rosa Selvatica</strong></td>
+<td>Collane</td>
+<td>45 unità</td>
+<td>€3,595.50</td>
+<td><span class="badge badge-success">15 disponibili</span></td>
+</tr>
+<tr>
+<td><strong>Anello Solitario Promessa Eterna</strong></td>
+<td>Anelli</td>
+<td>38 unità</td>
+<td>€4,522.00</td>
+<td><span class="badge badge-success">30 disponibili</span></td>
+</tr>
+<tr>
+<td><strong>Orecchini Perle d'Acqua</strong></td>
+<td>Orecchini</td>
+<td>32 unità</td>
+<td>€1,916.80</td>
+<td><span class="badge badge-warning">8 disponibili</span></td>
+</tr>
+<tr>
+<td><strong>Set Turchese Bohémien</strong></td>
+<td>Set</td>
+<td>28 unità</td>
+<td>€3,637.20</td>
+<td><span class="badge badge-success">12 disponibili</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- AZIONI RAPIDE -->
+<div class="section">
+<h2><i class="fas fa-bolt"></i> Azioni Rapide</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px">
+<button class="btn-small" style="padding:15px;font-size:1rem"><i class="fas fa-plus"></i> Nuovo Prodotto</button>
+<button class="btn-small" style="padding:15px;font-size:1rem"><i class="fas fa-envelope"></i> Newsletter</button>
+<button class="btn-small" style="padding:15px;font-size:1rem"><i class="fas fa-percent"></i> Crea Coupon</button>
+<button class="btn-small" style="padding:15px;font-size:1rem"><i class="fas fa-file-invoice"></i> Fatture</button>
+<button class="btn-small" style="padding:15px;font-size:1rem"><i class="fas fa-chart-bar"></i> Report Completo</button>
+<button class="btn-small" style="padding:15px;font-size:1rem"><i class="fas fa-database"></i> Backup</button>
+</div>
+</div>
+
+</div>
+
+<script>
+console.log('✅ Admin Dashboard caricato');
+// In produzione integrare con WordPress/WooCommerce REST API
+</script>
+</body>
+</html>

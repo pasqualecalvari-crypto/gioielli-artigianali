@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Conferma Ordine</title>
+</head>
+<body style="margin:0;padding:0;font-family:Arial,sans-serif;background-color:#f4f4f4">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f4;padding:20px 0">
+<tr>
+<td align="center">
+<table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1)">
+<!-- Header -->
+<tr>
+<td style="background:linear-gradient(135deg,#8B4789,#D4AF37);padding:30px;text-align:center;border-radius:10px 10px 0 0">
+<h1 style="color:#ffffff;margin:0;font-size:28px">💎 Gioielli Artigianali</h1>
+</td>
+</tr>
+<!-- Body -->
+<tr>
+<td style="padding:40px 30px">
+<h2 style="color:#8B4789;margin:0 0 20px 0">Grazie per il tuo ordine!</h2>
+<p style="color:#666;font-size:16px;line-height:1.6">
+Ciao <strong>[NOME_CLIENTE]</strong>,<br><br>
+Abbiamo ricevuto il tuo ordine e lo stiamo preparando con cura. 
+Riceverai una notifica quando il pacco sarà spedito.
+</p>
+<!-- Order Details -->
+<table width="100%" cellpadding="15" cellspacing="0" border="0" style="background-color:#f9f9f9;border-radius:8px;margin:25px 0">
+<tr>
+<td>
+<p style="margin:0 0 10px 0;color:#8B4789;font-weight:bold;font-size:18px">Dettagli Ordine</p>
+<p style="margin:5px 0;color:#666"><strong>Numero Ordine:</strong> #[NUMERO_ORDINE]</p>
+<p style="margin:5px 0;color:#666"><strong>Data:</strong> [DATA_ORDINE]</p>
+<p style="margin:5px 0;color:#666"><strong>Metodo Pagamento:</strong> [METODO_PAGAMENTO]</p>
+</td>
+</tr>
+</table>
+<!-- Products -->
+<table width="100%" cellpadding="10" cellspacing="0" border="0" style="border:1px solid #e0e0e0;margin:20px 0">
+<thead>
+<tr style="background-color:#8B4789;color:#ffffff">
+<th align="left" style="padding:15px">Prodotto</th>
+<th align="center" style="padding:15px">Qtà</th>
+<th align="right" style="padding:15px">Prezzo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:15px;border-bottom:1px solid #e0e0e0">[NOME_PRODOTTO_1]</td>
+<td align="center" style="padding:15px;border-bottom:1px solid #e0e0e0">[QTA_1]</td>
+<td align="right" style="padding:15px;border-bottom:1px solid #e0e0e0">€[PREZZO_1]</td>
+</tr>
+<!-- Ripeti per ogni prodotto -->
+</tbody>
+<tfoot>
+<tr>
+<td colspan="2" align="right" style="padding:15px;font-weight:bold">Subtotale:</td>
+<td align="right" style="padding:15px">€[SUBTOTALE]</td>
+</tr>
+<tr>
+<td colspan="2" align="right" style="padding:15px">Spedizione:</td>
+<td align="right" style="padding:15px">€[SPEDIZIONE]</td>
+</tr>
+<tr>
+<td colspan="2" align="right" style="padding:15px;font-weight:bold;font-size:18px;color:#8B4789">TOTALE:</td>
+<td align="right" style="padding:15px;font-weight:bold;font-size:18px;color:#8B4789">€[TOTALE]</td>
+</tr>
+</tfoot>
+</table>
+<!-- Shipping Address -->
+<table width="100%" cellpadding="15" cellspacing="0" border="0" style="background-color:#f9f9f9;border-radius:8px;margin:25px 0">
+<tr>
+<td>
+<p style="margin:0 0 10px 0;color:#8B4789;font-weight:bold">Indirizzo di Spedizione</p>
+<p style="margin:5px 0;color:#666">
+[NOME] [COGNOME]<br>
+[INDIRIZZO]<br>
+[CAP] [CITTA] ([PROVINCIA])<br>
+[PAESE]<br>
+Tel: [TELEFONO]
+</p>
+</td>
+</tr>
+</table>
+<!-- CTA Button -->
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td align="center" style="padding:30px 0">
+<a href="[LINK_TRACCIA_ORDINE]" style="background-color:#8B4789;color:#ffffff;padding:15px 40px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block">
+Traccia il tuo ordine
+</a>
+</td>
+</tr>
+</table>
+<!-- Support -->
+<table width="100%" cellpadding="20" cellspacing="0" border="0" style="background-color:#f0f0f0;border-radius:8px">
+<tr>
+<td align="center">
+<p style="margin:0 0 10px 0;color:#666;font-size:14px">
+Hai domande? Siamo qui per aiutarti!
+</p>
+<p style="margin:0;color:#8B4789;font-weight:bold">
+📧 info@gioielliartigianali.it | 📞 +39 123 456 7890
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<!-- Footer -->
+<tr>
+<td style="background-color:#2c2c2c;padding:30px;text-align:center;border-radius:0 0 10px 10px">
+<p style="color:#ffffff;margin:0 0 15px 0;font-size:16px">Seguici sui social</p>
+<table width="200" cellpadding="0" cellspacing="0" border="0" align="center">
+<tr>
+<td align="center" style="padding:0 10px">
+<a href="[FACEBOOK_URL]" style="color:#ffffff;font-size:24px;text-decoration:none">📘</a>
+</td>
+<td align="center" style="padding:0 10px">
+<a href="[INSTAGRAM_URL]" style="color:#ffffff;font-size:24px;text-decoration:none">📷</a>
+</td>
+<td align="center" style="padding:0 10px">
+<a href="[PINTEREST_URL]" style="color:#ffffff;font-size:24px;text-decoration:none">📌</a>
+</td>
+</tr>
+</table>
+<p style="color:#999;margin:20px 0 0 0;font-size:12px">
+© 2025 Gioielli Artigianali S.r.l. - P.IVA 12345678901<br>
+Via dell'Artigiano 123, 20121 Milano (MI)<br>
+<a href="[LINK_PRIVACY]" style="color:#999">Privacy Policy</a> | 
+<a href="[LINK_UNSUBSCRIBE]" style="color:#999">Annulla iscrizione</a>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

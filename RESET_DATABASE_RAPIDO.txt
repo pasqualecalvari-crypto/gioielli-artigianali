@@ -1,0 +1,172 @@
+═══════════════════════════════════════════════════════════════
+   🔄 RESET DATABASE - GUIDA RAPIDA
+═══════════════════════════════════════════════════════════════
+
+✨ NUOVA FUNZIONALITÀ: Pulsante per resettare tutti i dati!
+
+═══════════════════════════════════════════════════════════════
+   📥 DOWNLOAD
+═══════════════════════════════════════════════════════════════
+
+>>> GestioneColf_v0.7.1_RESET_DATABASE.zip (178KB) <<<
+
+═══════════════════════════════════════════════════════════════
+   🎯 COSA FA
+═══════════════════════════════════════════════════════════════
+
+ELIMINA TUTTO:
+  ✅ Tutte le Colf
+  ✅ Tutti i Datori di Lavoro
+  ✅ Tutti i Contratti
+  ✅ Tutte le Buste Paga
+  ✅ Tutte le Autodichiarazioni
+  ✅ Tutti gli F24
+
+RISULTATO: Database vuoto come nuovo!
+
+═══════════════════════════════════════════════════════════════
+   🚀 COME USARE (3 CLICK)
+═══════════════════════════════════════════════════════════════
+
+1️⃣  Menu: Assistenza → Reset Database
+
+2️⃣  Conferma 1: Leggi e click "Sì"
+
+3️⃣  Conferma 2: Leggi e click "Sì"
+
+✅ FATTO! Database resettato!
+
+App si chiude automaticamente.
+Al prossimo avvio: database vuoto! ✅
+
+═══════════════════════════════════════════════════════════════
+   ⚠️ DOPPIA CONFERMA DI SICUREZZA
+═══════════════════════════════════════════════════════════════
+
+Prima conferma:
+  ⚠️ Vuoi eliminare TUTTI i dati?
+
+Seconda conferma:
+  ⚠️ Sei ASSOLUTAMENTE SICURO?
+
+Devi dire "Sì" DUE VOLTE! 
+(Per evitare cancellazioni accidentali)
+
+═══════════════════════════════════════════════════════════════
+   💾 BACKUP PRIMA DEL RESET!
+═══════════════════════════════════════════════════════════════
+
+IMPORTANTE: Se hai dati reali, fai backup!
+
+Come fare backup:
+  1. Chiudi app
+  2. Win+R → %appdata%\GestioneColf
+  3. Copia: GestioneColf.db
+  4. Incolla in: C:\Backup\
+
+Come ripristinare:
+  1. Chiudi app
+  2. Win+R → %appdata%\GestioneColf
+  3. Incolla backup
+  4. Rinomina in: GestioneColf.db
+  5. Riapri app → Dati ripristinati! ✅
+
+═══════════════════════════════════════════════════════════════
+   📋 QUANDO USARE
+═══════════════════════════════════════════════════════════════
+
+✅ USA PER:
+  • Test e demo
+  • Database corrotto
+  • Ricominciare da zero
+  • Pulire dati vecchi
+
+❌ NON USARE SE:
+  • Hai dati importanti
+  • Non hai backup
+  • Vuoi eliminare solo alcune voci
+
+═══════════════════════════════════════════════════════════════
+   🔧 INSTALLAZIONE VELOCE
+═══════════════════════════════════════════════════════════════
+
+1. Scarica ZIP
+2. Elimina vecchio progetto
+3. Estrai nuovo ZIP
+4. Apri GestioneColf.sln
+5. Build → Rebuild Solution
+6. F5
+
+═══════════════════════════════════════════════════════════════
+   💡 ALTERNATIVE
+═══════════════════════════════════════════════════════════════
+
+Per eliminare SOLO alcune voci:
+
+  Singola Colf:
+    Anagrafica → Gestione Colf → Seleziona → Elimina
+    
+  Singolo Contratto:
+    Contratti → Elenco → Seleziona → Elimina
+    
+  Singola Busta:
+    Buste Paga → Elenco → Seleziona → Elimina
+
+Reset Database = ELIMINA TUTTO!
+Elimina specifico = Solo quella voce
+
+═══════════════════════════════════════════════════════════════
+   🚨 PROBLEMA? SOLUZIONE RAPIDA
+═══════════════════════════════════════════════════════════════
+
+Errore "File bloccato":
+  1. Task Manager (Ctrl+Shift+Esc)
+  2. Termina "GestioneColf"
+  3. Riprova reset
+
+Reset fatto per errore:
+  SE HAI BACKUP → Ripristina
+  NO BACKUP → ❌ Dati persi (fai sempre backup!)
+
+═══════════════════════════════════════════════════════════════
+   📊 COSA HO MODIFICATO
+═══════════════════════════════════════════════════════════════
+
+File: FormMain.cs
+
+Aggiunto:
+  • Voce menu "Reset Database"
+  • Metodo con doppia conferma
+  • Eliminazione file database
+  • Chiusura automatica app
+
+Resto del codice: INTOCCATO! ✅
+
+═══════════════════════════════════════════════════════════════
+   ✅ CARATTERISTICHE
+═══════════════════════════════════════════════════════════════
+
+✅ Sicuro: Doppia conferma
+✅ Completo: Elimina tutto
+✅ Semplice: 3 click
+✅ Automatico: Chiude e riavvia
+✅ Reversibile: Se hai backup
+
+═══════════════════════════════════════════════════════════════
+
+Versione: 0.7.1 - Reset Database
+Data: 04 Dicembre 2025
+Sicurezza: Molto alta (doppia conferma)
+Stato: PRODUCTION READY ✅
+
+═══════════════════════════════════════════════════════════════
+
+           🚀 SCARICA E PROVA! 🚀
+
+        FAI SEMPRE BACKUP PRIMA! 💾
+
+═══════════════════════════════════════════════════════════════
+
+Per guida completa: RESET_DATABASE_GUIDA.md
+
+═══════════════════════════════════════════════════════════════
